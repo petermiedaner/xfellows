@@ -1,5 +1,10 @@
 import { upcomingSeminar } from "./upcoming-seminar";
 
+function seminarDateOrder(date: string) {
+  const timestamp = Date.parse(date);
+  return Number.isNaN(timestamp) ? Infinity : timestamp;
+}
+
 export default function Seminar() {
   const startsAt = new Date(upcomingSeminar.startsAt);
   const date = new Intl.DateTimeFormat("en-US", {
@@ -53,13 +58,6 @@ export default function Seminar() {
       status: "upcoming",
     },
     {
-      date: "TBA",
-      speaker: "Laura Foglia",
-      affiliation: "Research Scientist - FERMI FEL",
-      topic: "TBA",
-      status: "upcoming",
-    },
-    {
       date: "September 9, 2026",
       speaker: "Martin Beye",
       affiliation: "Professor - Stockholm Universitet, Department of Physics",
@@ -89,7 +87,9 @@ export default function Seminar() {
     // },
   ];
 
-  const upcomingSeminars = seminars.filter(s => s.status === "upcoming");
+  const upcomingSeminars = seminars
+    .filter(seminar => seminar.status === "upcoming")
+    .sort((first, second) => seminarDateOrder(first.date) - seminarDateOrder(second.date));
   const pastSeminars = seminars.filter(s => s.status === "past");
 
   return (
