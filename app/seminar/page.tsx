@@ -1,32 +1,7 @@
-function calendarDate(date: Date) {
-  return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
-}
-
-function calendarText(value: string) {
-  return value.replace(/\\/g, "\\\\").replace(/\r\n|\r|\n/g, "\\n").replace(/[;,]/g, "\\$&");
-}
+import { upcomingSeminar } from "./upcoming-seminar";
 
 export default function Seminar() {
-  // Upcoming seminar data
-  const upcomingSeminar = {
-    title: "Serial diffractive imaging at high-repetition-rate XFELs",
-    speaker: "Kartik Ayyer",
-    affiliation: "Group Leader - Max Planck Institute (Structure and Dynamics of Matter, Hamburg DE)",
-    startsAt: "2026-12-02T16:00:00Z",
-    durationMinutes: 60,
-    zoomLink: "https://ethz.zoom.us/meeting/register/QFdZL_FcRUmOvTAMf9rYzg",
-    abstract: `Pump–probe diffraction and scattering at X-ray free-electron lasers (XFELs) are well-established methods for studying ultrafast structural dynamics at high spatial resolution. In this talk, I will focus on how high repetition rates extend these capabilities by enabling serial measurements of large numbers of individual particles. I will describe how machine learning can be used to analyse the resulting diffraction patterns and infer structural variation within an ensemble, as well as changes in the distribution of structures during a dynamical process.
-
-    Building on our proof-of-concept studies of the structural landscape of gold nanoparticles [1,2], I will discuss three applications of this approach: large polaron formation in CsPbBr₃ quantum dots [3], dehydration dynamics of MS2 bacteriophage capsids using deep learning [4], and plasmon-induced structural deformations of gold nanoparticles. I will also discuss how the rapidly evolving capabilities of AI tools are changing how we develop and test analysis methods for these experiments. Finally, I will consider the possibility of using these methods to study ultrafast dynamics in systems where precise optical triggering is not possible.
-
-    [1] Ayyer, et al, Optica 8(1), 15-23 (2021)
-    [2] Shen, et al, ACS Nano 18, 24, 15576-15589 (2024)
-    [3] Shen, et al, ACS Nano 19, 31, 28372-28382 (2025)
-    [4] Mall, et al, Light Sci Appl 15, 280 (2026)`,
-  };
-
   const startsAt = new Date(upcomingSeminar.startsAt);
-  const endsAt = new Date(startsAt.getTime() + upcomingSeminar.durationMinutes * 60_000);
   const date = new Intl.DateTimeFormat("en-US", {
     dateStyle: "long",
     timeZone: "Europe/Zurich",
@@ -39,23 +14,6 @@ export default function Seminar() {
     const localTime = new Intl.DateTimeFormat("en-US", { timeStyle: "short", timeZone });
     return `${localTime.format(startsAt)} ${label}`;
   }).join(" / ");
-
-  const calendar = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//XFELLOWs//Seminar Series//EN",
-    "BEGIN:VEVENT",
-    `UID:${calendarDate(startsAt)}@x-fellows.com`,
-    `DTSTAMP:${calendarDate(new Date())}`,
-    `DTSTART:${calendarDate(startsAt)}`,
-    `DTEND:${calendarDate(endsAt)}`,
-    `SUMMARY:${calendarText(upcomingSeminar.title)}`,
-    `DESCRIPTION:${calendarText(`XFELLOWs seminar with ${upcomingSeminar.speaker}.`)}`,
-    `URL:${upcomingSeminar.zoomLink}`,
-    "END:VEVENT",
-    "END:VCALENDAR",
-    "",
-  ].join("\r\n");
 
   // Seminar schedule data
   const seminars = [
@@ -119,7 +77,7 @@ export default function Seminar() {
       date: "December 9, 2026",
       speaker: "Simon Wall",
       affiliation: "Professor - Aarhus University, Department of Physcis",
-      topic: "TBA",
+      topic: "Coherence and Disorder in Photo and Phonon driven phase transitions",
       status: "upcoming",
     },
     // {
@@ -212,8 +170,7 @@ export default function Seminar() {
           </a>
           <a
             className="seminar-calendar-link"
-            href={`data:text/calendar;charset=utf-8,${encodeURIComponent(calendar)}`}
-            download="xfellows-seminar.ics"
+            href="/seminar/xfellows-seminar.ics"
           >
             Add to calendar
           </a>
