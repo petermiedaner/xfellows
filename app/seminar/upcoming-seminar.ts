@@ -1,16 +1,9 @@
 export const upcomingSeminar = {
-  title: "Serial diffractive imaging at high-repetition-rate XFELs",
-  speaker: "Kartik Ayyer",
-  affiliation: "Group Leader - Max Planck Institute (Structure and Dynamics of Matter, Hamburg DE)",
-  startsAt: "2026-12-02T16:00:00Z",
+  title: "Coherence and disorder in photo- and phonon-driven phase transitions",
+  speaker: "Simon Wall",
+  affiliation: "Professor - Aarhus University, Department of Physics",
+  startsAt: "2026-12-09T16:00:00Z",
   durationMinutes: 60,
-  zoomLink: "https://ethz.zoom.us/meeting/register/QFdZL_FcRUmOvTAMf9rYzg",
-  abstract: `Pump–probe diffraction and scattering at X-ray free-electron lasers (XFELs) are well-established methods for studying ultrafast structural dynamics at high spatial resolution. In this talk, I will focus on how high repetition rates extend these capabilities by enabling serial measurements of large numbers of individual particles. I will describe how machine learning can be used to analyse the resulting diffraction patterns and infer structural variation within an ensemble, as well as changes in the distribution of structures during a dynamical process.
-
-    Building on our proof-of-concept studies of the structural landscape of gold nanoparticles [1,2], I will discuss three applications of this approach: large polaron formation in CsPbBr₃ quantum dots [3], dehydration dynamics of MS2 bacteriophage capsids using deep learning [4], and plasmon-induced structural deformations of gold nanoparticles. I will also discuss how the rapidly evolving capabilities of AI tools are changing how we develop and test analysis methods for these experiments. Finally, I will consider the possibility of using these methods to study ultrafast dynamics in systems where precise optical triggering is not possible.
-
-    [1] Ayyer, et al, Optica 8(1), 15-23 (2021)
-    [2] Shen, et al, ACS Nano 18, 24, 15576-15589 (2024)
-    [3] Shen, et al, ACS Nano 19, 31, 28372-28382 (2025)
-    [4] Mall, et al, Light Sci Appl 15, 280 (2026)`,
+  zoomLink: "https://ethz.zoom.us/meeting/register/9HDgjO1MRA6I7L6vbq5yPQ",
+  abstract: `Resonant excitation of vibrational modes of quantum materials has proven to be an effective mechanism to induce new states of matter such as metallic phases in the manganites and superconducting states in the cuprates. However, we only have a limited view on how and if phonon excitation affects the lattice differently to photoexcitation. In this talk I will discuss how these mechanisms should result in different structural states and how FELs can be used to distinguish them. I will then present our results on photo- and phonon-excited manganite La0.5Sr1.5MnO4 measured with time-resolved X-ray diffuse scattering at SwissFEL. We find that despite the significant change in pump photon energy, the same lattice distortions are induced in both cases. This is because even in insulating materials the strong electric field can trigger tunnelling into the conduction band, which results in the generation of free carriers. This places strong constraints on how we can vibrationally control solids. `,
 };
