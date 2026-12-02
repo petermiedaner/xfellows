@@ -65,7 +65,7 @@ export default function Seminar() {
       status: "past",
     },
     {
-      date,
+      date: "December 2, 2026",
       speaker: "Kartik Ayyer",
       affiliation: "Group Leader - Max Planck Institute for the Structure and Dynamics of Matter, Hamburg DE",
       topic: "Serial diffractive imaging at high-repetition-rate XFELs",
