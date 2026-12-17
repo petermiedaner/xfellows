@@ -79,7 +79,7 @@ export default function Seminar() {
       status: "past",
     },
     {
-      date: "March 17, 2026",
+      date: "March 17, 2027",
       speaker: "Stephen R. Leone",
       affiliation: "Professor - University of California Berkeley and Lawrence Berkeley National Laboratory",
       topic: "Coherent Dynamics with Ultrafast X-rays",
