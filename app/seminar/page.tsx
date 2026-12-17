@@ -76,6 +76,13 @@ export default function Seminar() {
       speaker: "Simon Wall",
       affiliation: "Professor - Aarhus University, Department of Physcis",
       topic: "Coherence and Disorder in Photo and Phonon driven phase transitions",
+      status: "past",
+    },
+    {
+      date: "March 17, 2026",
+      speaker: "Stephen R. Leone",
+      affiliation: "Professor - University of California Berkeley and Lawrence Berkeley National Laboratory",
+      topic: "Coherent Dynamics with Ultrafast X-rays",
       status: "upcoming",
     },
     // {
